@@ -61,3 +61,30 @@ fixed public labels — throwaway keys, no funds.
 Every entry is produced by the production TS module functions (never
 reimplemented by hand), and the tool self-checks every verify-only
 token before writing.
+
+## The second parity surface: the on-chain transaction layer
+
+The **BIP-143 transaction layer** (the consensus serialization, the v0
+P2WPKH sighash, RFC-6979 low-S ECDSA, the witness assembly, the txid)
+is pinned by a separate pair of oracles rather than by vectors.json —
+it is signature code, and the oracles are published signed artifacts:
+
+1. **The official BIP-143 native-P2WPKH vector** (the BIP document's
+   own example: sighash, sub-hashes, and the published signature under
+   the published key — the reference daemon reproduces the signature
+   byte-for-byte).
+2. **The wallets' node-verified golden vector** — the sidecoin tx
+   builder's golden hex
+   ([`tx-p2wpkh.test.ts`](https://github.com/APECSdev/sidecoin),
+   locked to the abandon-mnemonic fixture, validated through
+   `bitcoin-cli decoderawtransaction` + `testmempoolaccept`): the
+   reference daemon reproduces the wallets' signed bytes AND txid
+   byte-for-byte, so a fusion transaction signed by the daemon is
+   byte-identical to one the wallets' own builder would produce.
+
+Both live in the daemon's suite
+(`daemons/fusion-coord/tests/bip143_tests.rs`), and the parity is
+**live-confirmed**: the daemon-signed transactions confirmed on eCash
+Signet at blocks 1790–1795. The same sync rule applies — any change
+to the transaction layer on either side regenerates/re-runs both
+oracles in the same change.
