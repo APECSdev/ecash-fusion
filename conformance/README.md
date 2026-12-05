@@ -1,4 +1,4 @@
-# conformance — the eCashFusion cross-language parity oracle
+# conformance — the eCash Fusion cross-language parity oracle
 
 Two implementations of every cryptographic rule exist by owner order:
 the **Rust coordinator daemon**
@@ -26,7 +26,9 @@ included) · a homomorphic sum with opening · the CashFusion amount
 encodings · the full deterministic issuance chain (fixed blinders →
 challenge/response/token) · verify-only tokens positive AND negative.
 The blind-signature challenge format
-(`eCashFusion blind token v1:blinded=…;round=…;m=…`) is pinned by the
+(`eCashFusion blind token v1:blinded=…;round=…;m=…` — a frozen wire
+constant; the prose naming changed to “eCash Fusion”, the pinned strings
+did not) is pinned by the
 issuance chain entries.
 
 ## The sync rule

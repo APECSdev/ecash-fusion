@@ -1,17 +1,17 @@
 # eCash Fusion
 
-eCash Improvement Proposals (EIPs) for the eCashFusion protocol — the
+eCash Improvement Proposals (EIPs) for the eCash Fusion protocol — the
 variable-amount CoinJoin for eCash (ECX), companion to
 [eCash Shuffle](https://github.com/APECSdev/ecash-shuffle).
 
 Arbitrary amounts in, arbitrary amounts out — privacy from combinatorics
-instead of fixed denominations. eCashFusion dissolves the leftover change
+instead of fixed denominations. eCash Fusion dissolves the leftover change
 that equal-amount shuffling cannot absorb, coordinated by a daemon anyone
 can run over public Nostr relays.
 
 | EIP | Title | Status |
 | --- | --- | --- |
-| [EIP-1337](eip-1337.md) | eCashFusion: variable-amount CoinJoin for eCash over Nostr | Draft |
+| [EIP-1337](eip-1337.md) | eCash Fusion: variable-amount CoinJoin for eCash over Nostr | Draft |
 
 **Numbering.** 1337 is the placeholder for a proposal awaiting number
 assignment by the EIP editor (the BIP process convention for unnumbered
