@@ -27,11 +27,13 @@ proposals). **EIP-1 is reserved** for the future EIP process document
   cryptographic rule).
 - **Non-technical overview:** <https://sidecoin.app/fusion>
 - **Reference implementations:**
-  - Coordinator daemon (Rust, dockerized, anyone-can-run):
-    [`daemons/fusion-coord/`][hym] in the Hush Your Money repository —
-    the cryptographic core (Pedersen commitments, Chaum blind-signature
-    tokens, BIP-340 pinned identity), the full round phase machine,
-    the deterministic blame machinery, the Nostr wire (kinds
+  - **eCash Fusion Coordinator** — a fully-decentralized and
+    permissionless eCash Fusion coordinator daemon (Rust, dockerized,
+    anyone-can-run): [`daemons/fusion-coord/`][hym] in the Hush Your
+    Money repository — the cryptographic core (Pedersen commitments,
+    Chaum blind-signature tokens, BIP-340 pinned identity), the full
+    round phase machine, the deterministic blame machinery, the Nostr
+    wire (kinds
     21010–21017, the official NIP-44 v2 + NIP-59 transport pinned by
     the official reference vectors), `serve` mode (the live round loop
     through the signature phase and the chain broadcast), `player`
