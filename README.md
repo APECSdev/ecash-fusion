@@ -90,9 +90,35 @@ Three properties worth reading off those blocks:
 Also observed live: relays forward the draft-band announcements to
 live subscribers but store round events only transiently (pruned
 within ~1.5 h) — the kind decision (the ephemeral 21xxx band + the
-coordinator's 120 s re-announce loop; auditability-from-relays is
+coordinator's 30 s fresh-id re-announce loop; auditability-from-relays is
 explicitly not a requirement — participants capture their own signed
 receipts, and the chain itself is the durable record).
+
+## Security posture
+
+The original CashFusion (the design parent) was audited by Kudelski
+Security in 2020 — five findings, all low severity, no backdoors
+([the public report](https://electroncash.org/fusionaudit.pdf)).
+EIP-1337 carries the complete mapping for this port:
+
+- **[Threat model](eip-1337.md#threat-model)** — the attacker-class
+  table (chain observer, relay operator, rogue coordinator, malicious
+  co-player, blame abuser, liveness attacker) and the three inherited
+  limitations stated plainly (the combinatorial regime claim, the
+  one-colluding-player limitation, high-latency window misses).
+- **[Audit lineage](eip-1337.md#audit-lineage-kudelski-2020)** — every
+  Kudelski finding tracked to this port: F-01's envelope construction
+  inherited (safe under the audit's own key-freshness argument,
+  key separation queued for wire-v2), F-02/F-03/F-04/F-05 resolved by
+  the Nostr-client architecture, the O-01 assert discipline hardened
+  in the shipped release build.
+- **Funds safety never depends on the coordinator** — players sign every
+  input; the coordinator is liveness-only. See
+  [Security considerations](eip-1337.md#security-considerations).
+- This Rust implementation is pinned by the cross-language parity
+  vectors and the official BIP-340/BIP-143 vectors but is **not yet
+  independently audited** — stated in the lineage section, kept honest
+  in the changelog.
 
 Discussion: [open an issue](https://github.com/APECSdev/ecash-fusion/issues).
 This is a draft. Rip it apart.
